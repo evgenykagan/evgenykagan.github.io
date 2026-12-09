@@ -121,6 +121,48 @@ def trailer_dict(data, xref_off):
     raise ValueError("unrecognised cross-reference section")
 
 
+def string_end(d, i):
+    """End index of the PDF string (hex <...> or literal (...)) that starts at d[i]."""
+    if d[i:i + 1] == b"<":
+        j = d.find(b">", i)
+        if j > 0:
+            return j + 1
+    elif d[i:i + 1] == b"(":
+        depth, j = 0, i
+        while j < len(d):
+            c = d[j:j + 1]
+            if c == b"\\":
+                j += 2
+                continue
+            if c == b"(":
+                depth += 1
+            elif c == b")":
+                depth -= 1
+                if depth == 0:
+                    return j + 1
+            j += 1
+    raise ValueError("unparsed /ID entry, skipped")
+
+
+def id_entry(d):
+    """Copy the trailer's /ID pair verbatim (hex or literal strings), or b"" if absent."""
+    m = re.search(rb"/ID\s*\[\s*", d)
+    if not m:
+        return b""
+    a = m.end()
+    a_end = string_end(d, a)
+    b = a_end
+    while d[b:b + 1].isspace():
+        b += 1
+    b_end = string_end(d, b)
+    k = b_end
+    while d[k:k + 1].isspace():
+        k += 1
+    if d[k:k + 1] != b"]":
+        raise ValueError("unparsed /ID entry, skipped")
+    return b" /ID [" + d[a:a_end] + b" " + d[b:b_end] + b"]"
+
+
 def build_update(data, meta, old_info):
     xref_off = last_xref(data)
     kind, d = trailer_dict(data, xref_off)
@@ -128,10 +170,10 @@ def build_update(data, meta, old_info):
         raise ValueError("encrypted PDF, skipped")
     root = re.search(rb"/Root\s+(\d+\s+\d+\s+R)", d).group(1)
     size = int(re.search(rb"/Size\s+(\d+)", d).group(1))
-    idm = re.search(rb"/ID\s*\[\s*(<[0-9A-Fa-f]*>)\s*(<[0-9A-Fa-f]*>)\s*\]", d)
-    if b"/ID" in d and not idm:
-        raise ValueError("unparsed /ID entry, skipped")
-    id_part = b" /ID [" + idm.group(1) + b" " + idm.group(2) + b"]" if idm else b""
+    # Some tools (e.g. pdfunite) write a /Size below the highest object number,
+    # so take the larger of /Size and the highest "N G obj" found in the file.
+    top = max((int(x) for x in re.findall(rb"(?m)^(\d+)\s+\d+\s+obj\b", data)), default=-1)
+    id_part = id_entry(d)
 
     entries = [(k, pdf_text_string(v)) for k, v in meta.items() if v]
     for k in ("Creator", "Producer"):
@@ -144,7 +186,7 @@ def build_update(data, meta, old_info):
     out = bytearray(data)
     if not out.endswith(b"\n"):
         out += b"\n"
-    n = size
+    n = max(size, top + 1)
     info_off = len(out)
     out += (f"{n} 0 obj\n<< " + " ".join(f"/{k} {v}" for k, v in entries) + " >>\nendobj\n").encode("latin-1")
 
