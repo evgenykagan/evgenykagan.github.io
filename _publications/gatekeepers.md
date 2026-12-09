@@ -9,8 +9,21 @@ venue: 'Operations Research'
 paperurl: 'https://pubsonline.informs.org/doi/abs/10.1287/opre.2021.2211'
 preprint: "/files/GK1.pdf"
 citation: 'Brett Hathaway, Evgeny Kagan, Maqbool Dada (2023). &quot;The Gatekeeper’s Dilemma: When Should I Transfer This Customer?&quot;<i>Operations Research</i>. 71(3).'
+authors: ["Brett A. Hathaway", "Evgeny Kagan", "Maqbool Dada"]
+doi: "10.1287/opre.2021.2211"
+keywords: ["decision-making", "behavior in queueing systems", "service operations", "incentive design"]
+abstract: >-
+  In many service encounters front-line workers (often referred to as gatekeepers) have the
+  discretion to attempt to resolve a customer request or to transfer the customer to an expert
+  service provider. Motivated by an incentive redesign at a call center of a mid-size US-based bank,
+  we formulate and solve an analytical model of the gatekeeper’s transfer response to different
+  incentive schemes and to different congestion levels. We then test several model predictions
+  experimentally. Our experiments show that human behavior matches the predictions qualitatively,
+  but not always in magnitude. Specifically, transfer rates are disproportionately low in the
+  presence of monetary penalties for transferring, even after controlling for the economic
+  (dis)incentive to transfer, suggesting an overreaction to transfer cost. In contrast, the transfer
+  response to congestion information shows no systematic bias. Taken together, these results advance
+  our understanding of cognitive capabilities and rationality limits on human server behavior in
+  queueing systems.
 ---
 
-<b>Co-authored with Brett Hathaway and Maqbool Dada.</b>
-
-<a href="https://pubsonline.informs.org/doi/abs/10.1287/opre.2021.2211" target="_blank"><u>Link to publication</u></a> &nbsp;|&nbsp; <a href="/files/GK1.pdf" target="_blank"><u>Pre-print</u></a>

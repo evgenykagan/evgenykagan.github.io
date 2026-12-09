@@ -12,7 +12,7 @@ locale                   : "en-US"
 title                    : "Evgeny Kagan, PhD"
 title_separator          : "-"
 name                     : &name "Evgeny Kagan"
-description              : &description "computational ethnographer<br/>ethnographer of computation"
+description              : &description "Associate Professor of Operations Management and Business Analytics at Johns Hopkins University, Carey Business School. Research at the intersection of operations management and behavioral science, including experiment design, behavioral economics and operations, service operations, and innovation and entrepreneurship."
 url                      : "https://evgenykagan.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "evgenykagan/evgenykagan.github.io"
@@ -85,6 +85,11 @@ author:
   location         : "Washington, DC"
   employer         :
   googlescholar    : "https://scholar.google.com/citations?user=OQ698KEAAAAJ&hl=en"
+  faculty_page     : "https://carey.jhu.edu/faculty/faculty-directory/evgeny-kagan-phd"
+  job_title        : "Associate Professor of Operations Management and Business Analytics"
+  affiliation      : "Johns Hopkins University, Carey Business School"
+  affiliation_url  : "https://carey.jhu.edu/"
+  research_areas   : ["Experiment design", "Behavioral economics", "Behavioral operations", "Service operations", "Innovation and entrepreneurship"]
   email            : "ekagan@jhu.edu"
   uri              :
   bitbucket        :
@@ -98,8 +103,8 @@ author:
   keybase          :
   instagram        :
   lastfm           :
-  linkedin         :
-  orcid            :
+  linkedin         : "evgeny-kagan-790b5775"
+  orcid            : "https://orcid.org/0000-0001-9990-1543"
   pinterest        :
   soundcloud       :
   stackoverflow    :
@@ -145,6 +150,10 @@ exclude:
   - package.json
   - tmp
   - vendor
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - markdown_generator
 
 # Conversion
 markdown: kramdown
@@ -238,6 +247,31 @@ defaults:
       layout: talk
       author_profile: true
       share: true
+  - scope:
+      path: ""
+      type: publications
+    values:
+      layout: single
+      author_profile: true
+  - scope:
+      path: ""
+      type: portfolio
+    values:
+      layout: single
+      author_profile: true
+  # keep PDFs and data files out of sitemap.xml (crawlers reach the PDFs through the paper pages)
+  - scope:
+      path: "files"
+    values:
+      sitemap: false
+  - scope:
+      path: "data_work"
+    values:
+      sitemap: false
+  - scope:
+      path: "images"
+    values:
+      sitemap: false
 
 # Sass/SCSS
 sass:
@@ -253,7 +287,7 @@ timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database
 
 
 # Plugins
-Plugins:
+plugins:
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist

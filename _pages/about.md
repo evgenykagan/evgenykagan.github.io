@@ -6,6 +6,7 @@ author_profile: true
 redirect_from: 
   - "/wordpress/"
   - "/wordpress/index.html"
+description: "Evgeny Kagan is an Associate Professor of Operations Management and Business Analytics at Johns Hopkins University, Carey Business School, working at the intersection of operations management and behavioral science."
 ---
 
 {% include base_path %}

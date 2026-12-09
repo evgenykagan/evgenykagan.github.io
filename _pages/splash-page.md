@@ -1,4 +1,5 @@
 ---
+published: false
 title: "Splash Page"
 layout: splash
 permalink: /splash-page/

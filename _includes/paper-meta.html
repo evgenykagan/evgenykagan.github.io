@@ -1,0 +1,41 @@
+{% comment %}
+  Bibliographic metadata for paper pages (publications and portfolio collections).
+  Google Scholar reads the citation_* tags; search engines read the schema.org record.
+  Front matter used: title, authors (list, in order), abstract, doi, keywords (list),
+  preprint or pdf, venue, status, year or date.
+{% endcomment %}
+{% assign paper_pdf = page.pdf | default: page.preprint %}
+{% if paper_pdf %}{% unless paper_pdf contains "://" %}{% assign paper_pdf = paper_pdf | prepend: site.url %}{% endunless %}{% endif %}
+{% if page.year %}{% assign paper_year = page.year | append: "" %}{% elsif page.date %}{% assign paper_year = page.date | date: "%Y" %}{% endif %}
+{% if page.collection == "publications" %}
+  {% if page.status %}{% assign paper_status = page.status %}{% else %}{% assign paper_status = "Published" %}{% endif %}
+{% else %}
+  {% assign paper_status = "Working paper" %}
+{% endif %}
+{% assign paper_url = page.url | prepend: site.url %}
+<meta name="citation_title" content="{{ page.title | escape }}">
+{% for a in page.authors %}<meta name="citation_author" content="{{ a | escape }}">
+{% endfor %}{% if paper_year %}<meta name="citation_publication_date" content="{{ paper_year }}">{% endif %}
+{% assign paper_journal = page.journal | default: page.venue %}{% if page.collection == "publications" and paper_journal %}<meta name="citation_journal_title" content="{{ paper_journal | escape }}">{% endif %}
+{% if page.doi %}<meta name="citation_doi" content="{{ page.doi }}">{% endif %}
+{% if page.keywords %}<meta name="citation_keywords" content="{{ page.keywords | join: '; ' | escape }}">{% endif %}
+<meta name="citation_abstract_html_url" content="{{ paper_url }}">
+{% if paper_pdf %}<meta name="citation_pdf_url" content="{{ paper_pdf }}">{% endif %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": {{ page.title | jsonify }},
+    "name": {{ page.title | jsonify }},
+    "author": [{% for a in page.authors %}{% if a == site.author.name %}{"@type": "Person", "@id": {{ site.url | append: "/#person" | jsonify }}, "name": {{ a | jsonify }}, "url": {{ site.url | append: "/" | jsonify }}{% if site.author.orcid %}, "sameAs": {{ site.author.orcid | jsonify }}{% endif %}}{% else %}{"@type": "Person", "name": {{ a | jsonify }}}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+    {% if paper_year %}"datePublished": {{ paper_year | jsonify }},{% endif %}
+    {% if page.collection == "publications" and paper_journal %}"isPartOf": {"@type": "Periodical", "name": {{ paper_journal | jsonify }}},{% endif %}
+    "creativeWorkStatus": {{ paper_status | jsonify }},
+    {% if page.doi %}"identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": {{ page.doi | jsonify }}},
+    "sameAs": {{ "https://doi.org/" | append: page.doi | jsonify }},{% endif %}
+    {% if page.abstract %}"abstract": {{ page.abstract | strip | jsonify }},{% endif %}
+    {% if page.keywords %}"keywords": {{ page.keywords | join: ", " | jsonify }},{% endif %}
+    {% if paper_pdf %}"encoding": {"@type": "MediaObject", "contentUrl": {{ paper_pdf | jsonify }}, "encodingFormat": "application/pdf"},{% endif %}
+    "url": {{ paper_url | jsonify }}
+  }
+</script>

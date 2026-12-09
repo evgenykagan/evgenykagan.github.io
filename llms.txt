@@ -1,0 +1,32 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign a = site.author -%}
+# {{ a.name }}
+
+> {{ site.description }}
+
+{{ a.name }} is {{ a.job_title }} at {{ a.affiliation }}. Research areas: {{ a.research_areas | join: ", " }}. Below are the publications and working papers, with abstracts and links. The paper pages and the CV page on this site carry the same information in HTML.
+
+- Website: {{ site.url }}/
+- CV (PDF): {{ site.url }}/files/CV.pdf
+- CV (web page with full text): {{ site.url }}/cv/
+{% if a.faculty_page %}- Faculty page: {{ a.faculty_page }}
+{% endif %}{% if a.googlescholar %}- Google Scholar: {{ a.googlescholar }}
+{% endif %}{% if a.orcid %}- ORCID: {{ a.orcid }}
+{% endif %}{% if a.linkedin %}- LinkedIn: https://www.linkedin.com/in/{{ a.linkedin }}/
+{% endif %}
+## Publications
+{% for post in site.publications reversed %}
+{%- if post.year %}{% assign y = post.year %}{% else %}{% assign y = post.date | date: "%Y" %}{% endif -%}
+{%- if post.status == "Accepted" %}{% assign lead = "Accepted at" %}{% elsif post.status %}{% assign lead = post.status | append: " in" %}{% else %}{% assign lead = "Published in" %}{% endif %}
+- [{{ post.title }}]({{ site.url }}{{ post.url }}): {{ post.authors | array_to_sentence_string }}. {{ lead }} {{ post.journal | default: post.venue }}, {{ y }}.{% if post.doi %} DOI: https://doi.org/{{ post.doi }}.{% endif %}{% if post.preprint %} Author's version (PDF): {{ site.url }}{{ post.preprint }}{% endif %}
+  Abstract: {{ post.abstract | normalize_whitespace }}
+{% endfor %}
+## Working papers
+{% for post in site.portfolio reversed %}
+- [{{ post.title }}]({{ site.url }}{{ post.url }}): {{ post.authors | array_to_sentence_string }}. Working paper, {{ post.year }}.{% if post.pdf %} PDF: {{ site.url }}{{ post.pdf }}{% endif %}
+  {{ post.abstract_label | default: "Abstract" }}: {{ post.abstract | normalize_whitespace }}
+{% endfor %}

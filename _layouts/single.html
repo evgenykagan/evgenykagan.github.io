@@ -27,6 +27,7 @@ layout: default
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+          {% if page.authors %}<p class="page__authors">{{ page.authors | array_to_sentence_string }}</p>{% endif %}
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
@@ -36,6 +37,8 @@ layout: default
         
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+        {% elsif page.collection == 'portfolio' %}
+          <p>Working paper{% if page.year %}, {{ page.year }}{% endif %}</p>
         {% elsif page.venue and page.date %}
           <p>{% if page.status == 'Accepted' %}Accepted at{% elsif page.status %}{{ page.status }} in{% else %}Published in{% endif %} <i>{{ page.venue }}</i>, {% if page.year %}{{ page.year }}{% else %}{{ page.date | default: "1900-01-01" | date: "%Y" }}{% endif %} </p>
         {% elsif page.date %}
@@ -51,6 +54,11 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
+        {% if page.abstract %}
+          <h2>{{ page.abstract_label | default: "Abstract" }}</h2>
+          <p>{{ page.abstract | strip | escape }}</p>
+          {% if page.keywords %}<p><strong>Keywords:</strong> {{ page.keywords | join: ", " | escape }}</p>{% endif %}
+        {% endif %}
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
